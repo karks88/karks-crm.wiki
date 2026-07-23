@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Installation
 
 1. Upload the plugin to `/wp-content/plugins/karks-crm`, or install it through the WordPress Plugins screen.
