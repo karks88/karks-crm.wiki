@@ -15,7 +15,7 @@ Each step below depends on the one before it — a company has to exist before y
 
 ### 1. Add a Company
 
-Go to **Karks CRM ? Companies ? Add New**. Everything else belongs to a company — even if you only do business under one name, you need to add that one company first.
+Go to **Karks CRM > Companies > Add New**. Everything else belongs to a company — even if you only do business under one name, you need to add that one company first.
 
 Worth setting up at the same time, since it carries through to every invoice:
 
