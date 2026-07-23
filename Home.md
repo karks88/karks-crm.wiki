@@ -20,11 +20,11 @@ Karks CRM is an internal customer relationship and invoicing tool for managing m
 
 Here's a quick tour of the front and back ends.
 
-<img width="900" height="600" alt="karks-crm-front-01" src="https://github.com/user-attachments/assets/e9e12b5e-3941-4e46-a0a4-26eb77c93e62" />
-<img width="900" height="600" alt="karks-crm-front-02" src="https://github.com/user-attachments/assets/66c3f1e9-3ae2-430c-8d40-c4a53c7f4f03" />
-<img width="900" height="600" alt="karks-crm-front-03" src="https://github.com/user-attachments/assets/8ed9640c-1505-4b8c-b30b-050ceee287a9" />
-<img width="900" height="600" alt="karks-crm-front-04" src="https://github.com/user-attachments/assets/d6dadfcd-7689-453e-a6ef-4bdaa4c1c0d9" />
-<img width="900" height="600" alt="karks-crm-front-05" src="https://github.com/user-attachments/assets/b3d6bb50-e26f-49c6-aec2-6dd2b651095d" />
+<img width="900" height="600" alt="Karks CRM Welcome Screen and Front-End Dashboard" src="https://github.com/user-attachments/assets/e9e12b5e-3941-4e46-a0a4-26eb77c93e62" />
+<img width="900" height="600" alt="A front-end company profile." src="https://github.com/user-attachments/assets/66c3f1e9-3ae2-430c-8d40-c4a53c7f4f03"  />
+<img width="900" height="600" alt="Editing a service on the front-end." src="https://github.com/user-attachments/assets/8ed9640c-1505-4b8c-b30b-050ceee287a9" />
+<img width="900" height="600" alt="Editing an invoice on the front-end." src="https://github.com/user-attachments/assets/d6dadfcd-7689-453e-a6ef-4bdaa4c1c0d9" />
+<img width="900" height="600" alt="Invoice actions, including payment recording, downloading a PDF invoice, and email." src="https://github.com/user-attachments/assets/b3d6bb50-e26f-49c6-aec2-6dd2b651095d" />
 <img width="900" height="600" alt="karks-crm-front-06" src="https://github.com/user-attachments/assets/5d195f6b-9f24-4b13-9ce0-578542110260" />
 <img width="900" height="600" alt="karks-crm-front-07" src="https://github.com/user-attachments/assets/e5ddf264-5810-4de9-92d5-04ff9c52bbb2" />
 <img width="900" height="600" alt="karks-crm-admin-01" src="https://github.com/user-attachments/assets/5c31325a-4a57-440f-bf8e-2ec823f4bda7" />
