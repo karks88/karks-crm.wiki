@@ -25,6 +25,6 @@ Here's a quick tour of the front and back ends.
 <img width="900" height="600" alt="Editing a service on the front-end." src="https://github.com/user-attachments/assets/8ed9640c-1505-4b8c-b30b-050ceee287a9" />
 <img width="900" height="600" alt="Editing an invoice on the front-end." src="https://github.com/user-attachments/assets/d6dadfcd-7689-453e-a6ef-4bdaa4c1c0d9" />
 <img width="900" height="600" alt="Invoice actions, including payment recording, downloading a PDF invoice, and email." src="https://github.com/user-attachments/assets/b3d6bb50-e26f-49c6-aec2-6dd2b651095d" />
-<img width="900" height="600" alt="karks-crm-front-06" src="https://github.com/user-attachments/assets/5d195f6b-9f24-4b13-9ce0-578542110260" />
-<img width="900" height="600" alt="karks-crm-front-07" src="https://github.com/user-attachments/assets/e5ddf264-5810-4de9-92d5-04ff9c52bbb2" />
-<img width="900" height="600" alt="karks-crm-admin-01" src="https://github.com/user-attachments/assets/5c31325a-4a57-440f-bf8e-2ec823f4bda7" />
+<img width="900" height="600" alt="A front-end revenue report." src="https://github.com/user-attachments/assets/5d195f6b-9f24-4b13-9ce0-578542110260" />
+<img width="900" height="600" alt="A company profile in the WordPress admin." src="https://github.com/user-attachments/assets/e5ddf264-5810-4de9-92d5-04ff9c52bbb2" />
+<img width="900" height="600" alt="A list of invoices and data in the WordPress admin." src="https://github.com/user-attachments/assets/5c31325a-4a57-440f-bf8e-2ec823f4bda7" />
