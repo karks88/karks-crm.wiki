@@ -28,7 +28,7 @@ If you manage more than one company, a company switcher (dropdown) appears on ev
 
 ### 2. Add Services
 
-Go to **Karks CRM ? Services ? Add New**. Services are the things you bill for — add the ones you use repeatedly so they're a dropdown pick on invoices instead of manual entry every time.
+Go to **Karks CRM > Services > Add New**. Services are the things you bill for — add the ones you use repeatedly so they're a dropdown pick on invoices instead of manual entry every time.
 
 Each service has:
 - A **Pricing Type** — Hourly or Project-based (changes how quantity is labeled: hours vs. a flat count).
@@ -40,16 +40,16 @@ Already have a service list elsewhere (e.g. QuickBooks)? See [CSV Import](User-G
 
 ### 3. Add a Customer
 
-Go to **Karks CRM ? Customers ? Add New**. A customer can optionally have "Jobs" nested under it (e.g. separate properties or projects for the same client) — these roll up together into that customer's balance and revenue totals, but each Job can be invoiced separately. See [Customers & Jobs](User-Guide#customers--jobs) for details.
+Go to **Karks CRM > Customers > Add New**. A customer can optionally have "Jobs" nested under it (e.g. separate properties or projects for the same client) — these roll up together into that customer's balance and revenue totals, but each Job can be invoiced separately. See [Customers & Jobs](User-Guide#customers--jobs) for details.
 
 ### 4. Create, Download, and Send an Invoice
 
-Go to **Karks CRM ? Invoices ? Add New**. Pick the customer, add a line per service (quantity/hours × rate computes the line amount automatically), and save.
+Go to **Karks CRM > Invoices > Add New**. Pick the customer, add a line per service (quantity/hours × rate computes the line amount automatically), and save.
 
 Once saved:
 - **Download PDF Invoice** generates a PDF using the company's logo/accent color/footer.
 - **Email Invoice** opens a composer pre-filled from the company's email template, with that same PDF attached.
-- **Record a Payment** appears below the invoice — recording payments is what moves the invoice's status between Open ? Partially Paid ? Paid automatically (see [Invoices, Line Items & Payments](User-Guide#invoices-line-items--payments)).
+- **Record a Payment** appears below the invoice — recording payments is what moves the invoice's status between Open / Partially Paid / Paid automatically (see [Invoices, Line Items & Payments](User-Guide#invoices-line-items--payments)).
 
 ## Where to go next
 
