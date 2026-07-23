@@ -1,5 +1,3 @@
-# CSS Reference
-
 Every CSS class the plugin defines. The front end (`assets/css/front.css`, loaded on `/crm/`) is themeable via [Appearance](User-Guide#appearance) and can be turned off entirely; wp-admin (`assets/css/admin.css`) is fixed and always loads on Karks CRM's own wp-admin pages.
 
 ## Front end (`assets/css/front.css`)
