@@ -1,8 +1,10 @@
+# User Guide
+
 Every screen in this guide exists twice — once in wp-admin (**Karks CRM** menu) and once on the front end (`/crm/`) — with identical behavior in both places. Screenshots aren't included here since both interfaces re-theme (front end via [Appearance](#appearance)) and this guide would go stale; menu paths given are for wp-admin, with the front-end equivalent noted where it differs.
 
 ## Companies
 
-**Karks CRM ? Companies.** The top-level record everything else belongs to. Fields:
+**Karks CRM > Companies.** The top-level record everything else belongs to. Fields:
 
 | Field | Notes |
 |---|---|
@@ -22,7 +24,7 @@ A **company switcher** dropdown appears on every screen once more than one compa
 
 ## Customers & Jobs
 
-**Karks CRM ? Customers.** Fields: Company Name, Contact Person (+ a Secondary Contact), Address, Phone, Email (+ Secondary Email), Notes, and Status (Active/Inactive — the Customers list and Company Overview default to showing Active only, with a toggle to show all).
+**Karks CRM > Customers.** Fields: Company Name, Contact Person (+ a Secondary Contact), Address, Phone, Email (+ Secondary Email), Notes, and Status (Active/Inactive — the Customers list and Company Overview default to showing Active only, with a toggle to show all). The Company Name and Status columns are sortable (click the column header).
 
 **Jobs** are customers nested under a parent customer (e.g. separate properties or ongoing projects for the same client). A Job:
 - Is added from the parent customer's own page ("Add Job").
@@ -31,7 +33,7 @@ A **company switcher** dropdown appears on every screen once more than one compa
 
 ## Services
 
-**Karks CRM ? Services.** The billable line items available on invoices. Fields:
+**Karks CRM > Services.** The billable line items available on invoices. Fields:
 
 - **Pricing Type** — Hourly or Project-based. Purely a label on the invoice line (e.g. "hrs" vs. a flat quantity); both compute the line amount the same way (quantity × rate).
 - **Rate**.
@@ -40,7 +42,7 @@ A **company switcher** dropdown appears on every screen once more than one compa
 
 ## Invoices, Line Items & Payments
 
-**Karks CRM ? Invoices.** An invoice belongs to one customer and has:
+**Karks CRM > Invoices.** An invoice belongs to one customer and has:
 
 - **Invoice Type** — a display categorization, not billing logic, picked from the user-managed list under [Invoice Types](#invoice-types).
 - **Status** — Draft, Open, Partially Paid, Paid, or Void. Open/Partially Paid/Paid are derived automatically from recorded payments (see below) and can't be set by hand; only Draft and Void are manual (e.g. mark an invoice Void instead of deleting it to keep it in the record with a struck-through display).
@@ -49,9 +51,11 @@ A **company switcher** dropdown appears on every screen once more than one compa
 - **Line Items** — each references a Service (or "Custom" for a one-off line with its own description/type/rate), plus Quantity, Rate, and a per-line **Taxable** checkbox (defaults from the selected service; blank/Custom lines default to non-taxable).
 - **Notes**.
 
+The Invoices list (wp-admin and front end) can be sorted by Invoice #, Issue Date, Due Date, or Balance Due (click the column header), and filtered down to specific statuses via the checkboxes above the table -- leave all boxes checked (the default) to see everything.
+
 **Totals** are always computed, never hand-entered: Subtotal = sum of every line's amount; Tax Amount = the invoice's tax rate applied only to the sum of lines marked Taxable; Total = Subtotal + Tax Amount.
 
-**Recording a Payment** (date, amount, method, note) against an invoice is what advances its status: no payments ? Open; partial ? Partially Paid; paid in full ? Paid. This happens automatically every time a payment is added or removed.
+**Recording a Payment** (date, amount, method, note) against an invoice is what advances its status: no payments > Open; partial > Partially Paid; paid in full > Paid. This happens automatically every time a payment is added or removed.
 
 **Actions available once an invoice is saved:**
 - **Download PDF Invoice** — streams a PDF (company logo/accent color/footer, line items, totals, payment options).
@@ -60,7 +64,7 @@ A **company switcher** dropdown appears on every screen once more than one compa
 
 ## Invoice Types
 
-**Karks CRM ? Invoice Types** (wp-admin only — global across the whole site, not scoped to a company, so it isn't duplicated on the front end the way Companies/Customers/Services/Invoices are). A simple user-managed list: just a Label, shown in the "Invoice Type" dropdown everywhere an invoice is created or edited (wp-admin and front end alike).
+**Karks CRM > Invoice Types** (wp-admin only — global across the whole site, not scoped to a company, so it isn't duplicated on the front end the way Companies/Customers/Services/Invoices are). A simple user-managed list: just a Label, shown in the "Invoice Type" dropdown everywhere an invoice is created or edited (wp-admin and front end alike).
 
 - **Add/rename freely.** Renaming a type's label updates everywhere it's used immediately; the internal key behind it is generated once, from the label, at creation time and never changes afterward, so renaming never breaks an invoice that's already using it.
 - **Deleting is safe.** An invoice that already used a deleted type keeps displaying whatever it had (the plugin falls back to showing the raw stored value) — deleting just removes it from the dropdown for new invoices going forward.
@@ -91,17 +95,17 @@ The Reports overview page also links directly from the Company Overview hub's "O
 
 ## Company Export/Import
 
-**Karks CRM ? Companies** (wp-admin only) — each row has an **Export** link; an **Import Company** button sits next to "Add New".
+**Karks CRM > Companies** (wp-admin only) — each row has an **Export** link; an **Import Company** button sits next to "Add New".
 
 - **Export** downloads a JSON file containing that company's profile, customers (including Jobs), services, invoices, line items, and payments. The company **logo is not included** — re-upload it manually on the new company's profile afterward if needed.
-- **Import** uploads that JSON file back in, **always as a brand-new company** — it never merges into or overwrites an existing one, even if the name matches one already on this site (the name gets auto-suffixed on collision, e.g. "Acme Inc. (2)"). Every relationship (customer?Job, line item?service, payment?invoice) is remapped to the new records created here. Invoice numbers are kept exactly as exported; the new company's invoice prefix/counter are copied from the export so future invoices don't collide with the imported history.
+- **Import** uploads that JSON file back in, **always as a brand-new company** — it never merges into or overwrites an existing one, even if the name matches one already on this site (the name gets auto-suffixed on collision, e.g. "Acme Inc. (2)"). Every relationship (customer>Job, line item>service, payment>invoice) is remapped to the new records created here. Invoice numbers are kept exactly as exported; the new company's invoice prefix/counter are copied from the export so future invoices don't collide with the imported history.
 - **Both sites must be running the same Karks CRM version.** The export is stamped with the exporting site's plugin version, and import refuses with a clear error on any mismatch rather than risking a silent partial import.
 
-Use this to migrate a company between sites (e.g. staging ? production) or to duplicate one as a starting template.
+Use this to migrate a company between sites (e.g. staging > production) or to duplicate one as a starting template.
 
 ## Appearance
 
-**Karks CRM ? Appearance** (wp-admin only; affects the front end's look). Four colors — Primary, Secondary, Accent, Highlight — control buttons, the active nav tab, table headers, stat-card numbers, and row-hover backgrounds across `/crm/`. Whatever you pick is automatically checked against WCAG 2.1 AA contrast (4.5:1): if a chosen color would produce unreadable text against its background, the plugin computes a corrected version for text specifically (darkening it, or flipping between black/white) without changing anything else — you never have to manually verify contrast yourself.
+**Karks CRM > Appearance** (wp-admin only; affects the front end's look). Four colors — Primary, Secondary, Accent, Highlight — control buttons, the active nav tab, table headers, stat-card numbers, and row-hover backgrounds across `/crm/`. Whatever you pick is automatically checked against WCAG 2.1 AA contrast (4.5:1): if a chosen color would produce unreadable text against its background, the plugin computes a corrected version for text specifically (darkening it, or flipping between black/white) without changing anything else — you never have to manually verify contrast yourself.
 
 A **"Disable plugin styles on the front end"** checkbox turns off `front.css` (and the color variables) entirely, if you'd rather theme `/crm/` completely yourself. Dashicons and the plugin's JavaScript (media picker, invoice line-item editor, etc.) keep working regardless — this only affects the plugin's own layout/color CSS.
 
