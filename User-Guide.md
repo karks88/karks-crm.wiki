@@ -55,6 +55,8 @@ The Invoices list (wp-admin and front end) can be sorted by Invoice #, Issue Dat
 
 **Recording a Payment** (date, amount, method, note) against an invoice is what advances its status: no payments > Open; partial > Partially Paid; paid in full > Paid. This happens automatically every time a payment is added or removed.
 
+**Receiving a split payment** — from a customer's profile (front end only, not the invoice screen itself) a **Receive Payment** section lists every open invoice for that customer and its Jobs, oldest first, and lets you apply one payment across as many of them as you like in a single entry: enter a total, click **Auto-fill (oldest first)** to distribute it automatically, then adjust any line by hand before saving. An amount can't exceed what's actually owed on that invoice — the whole entry is rejected (nothing is recorded) rather than applying it partially. Each resulting payment still shows up in that invoice's own payment history same as one entered individually, tagged "Split payment" in the customer profile's Payments Received list.
+
 **Actions available once an invoice is saved:**
 - **Download PDF Invoice** — streams a PDF (company logo/accent color/footer, line items, totals, payment options).
 - **Email Invoice** — a modal composer pre-filled from the company's email template (merge tags resolved), with the same PDF attached automatically. Shows "Last emailed to X on Y" once sent at least once.
