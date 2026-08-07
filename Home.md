@@ -16,6 +16,10 @@ Karks CRM is an internal customer relationship and invoicing tool for managing m
 - **PDF generation:** via [Dompdf](https://github.com/dompdf/dompdf), bundled in `vendor/` — no separate install step required.
 - **Front-end URL:** `/crm/`, created automatically on activation (a normal published Page containing the `[karks_crm]` shortcode).
 
+## Video Tour
+
+[![Watch the video](https://img.youtube.com/vi/xm-FFd7DIQc/maxresdefault.jpg)](https://www.youtube.com/watch?v=xm-FFd7DIQc)
+
 ## Screen Images
 
 Here's a quick tour of the front and back ends.
