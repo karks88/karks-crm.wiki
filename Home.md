@@ -3,7 +3,7 @@
 Karks CRM is an internal customer relationship and invoicing tool for managing multiple companies from a single WordPress install. It tracks customers (including "Jobs" nested under a parent customer), billable services, invoices with line items and payments, and generates PDF invoices — from wp-admin, or from a dedicated front-end interface at `/crm/` for users who don't need full wp-admin access.
 
 ## Pages in this wiki
-
+- **Website:** [karks-crm.com](https://karks-crm.com)
 - **[Getting Started](Getting-Started)** — installation and the first-time setup walkthrough (company ? services ? customers ? invoices).
 - **[User Guide](User-Guide)** — full reference for every feature: Companies, Customers & Jobs, Services, Invoices, Payments, CSV Import, Reports, Company Export/Import, Appearance, and the front-end interface/roles.
 - **[CSS Reference](CSS-Reference)** — every CSS class the plugin defines, front-end and wp-admin, with what each one does.
