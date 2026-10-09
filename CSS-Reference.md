@@ -1,3 +1,5 @@
+# CSS Reference
+
 Every CSS class the plugin defines. The front end (`assets/css/front.css`, loaded on `/crm/`) is themeable via [Appearance](User-Guide#appearance) and can be turned off entirely; wp-admin (`assets/css/admin.css`) is fixed and always loads on Karks CRM's own wp-admin pages.
 
 ## Front end (`assets/css/front.css`)
@@ -27,11 +29,13 @@ Plus five computed pairings (see `KCRM_Colors::inline_css()`) that keep text rea
 
 | Class | Purpose |
 |---|---|
-| `.kcrm-front` | Outer wrapper for the whole `/crm/` page — max-width, base font size/line-height. |
+| `.kcrm-front` | Outer wrapper for the whole `/crm/` page — max-width (1200px, widening to 1440px at 1600px+ and 1680px at 1920px+ viewports), base font size/line-height. |
 | `.kcrm-front-screen` | Wrapper for a single screen's content within `.kcrm-front`. |
-| `.kcrm-front-nav` | The tab bar (Dashboard/Customers/Services/Invoices/Reports/Company Profile). |
+| `.kcrm-front-nav` | The tab bar (Company Profile/Customers/Services/Invoices/Reports/Tools/Log Out). Collapses to a dropdown (`.is-open` toggles visibility) on screens 768px and below. |
 | `.kcrm-front-nav a.is-active` | The current tab. |
-| `.kcrm-company-header` | Two-column header (logo left, company switcher right) shown above the heading on every screen except the Dashboard. |
+| `.kcrm-front-nav-logout` | The "Log Out" link, right-aligned in the tab bar. |
+| `.kcrm-front-nav-toggle` | The hamburger button shown on screens 768px and below to open/close the collapsed nav. |
+| `.kcrm-company-header` | Two-column header (logo left, company switcher right) shown above the heading on every screen except Tools. |
 | `.kcrm-current-company-logo` | Wraps the company logo image inside `.kcrm-company-header`. |
 | `.kcrm-company-switcher` | Wraps the company `<select>` dropdown. |
 
@@ -41,23 +45,29 @@ Plus five computed pairings (see `KCRM_Colors::inline_css()`) that keep text rea
 |---|---|
 | `.kcrm-button` | Base button/link style (outline). |
 | `.kcrm-button-primary` | Filled/primary variant. |
+| `.kcrm-button-danger` | Red outline variant for destructive actions (e.g. Delete Customer); fills red on hover/focus. Fixed color, not tied to the color scheme. |
 | `.kcrm-button-group` | Spacing wrapper around one or more buttons. |
+| `.kcrm-delete-section` / `.kcrm-delete-warning` | The Delete Customer/Job section at the bottom of a customer profile, and its warning paragraph (red `dashicons-warning` icon). |
 | `.kcrm-dashboard-cards` | Flex row wrapping a set of `.kcrm-card` stat tiles. |
-| `.kcrm-card` | A single stat tile (Company Overview, Reports overview, customer revenue summary). |
+| `.kcrm-card` | A single stat tile (Company Overview, Reports overview, customer revenue summary). An `<h3>` as its first child is optional -- styled as a small uppercase title instead of inheriting the page's full-width `h3` section-divider look (see the Reports overview's Revenue/Aging/Customer Report cards). |
 | `.kcrm-card-icon` | Dashicon inside a card. |
 | `.kcrm-card-number` | The large number/value in a card. |
 | `.kcrm-card-label` | The small caption under a card's number. |
-| `.kcrm-card-arrow` | The small "?" affordance icon on clickable overview cards, animates on hover. |
+| `.kcrm-card-arrow` | The small "→" affordance icon on clickable overview cards, animates on hover. |
 
 ### Tables, forms & pagination
 
 | Class | Purpose |
 |---|---|
-| `.kcrm-front-table` | Base table style used for every list (customers, services, invoices, payments). |
+| `.kcrm-front-table` | Base table style used for every list (customers, services, invoices, payments). The Invoices, Customers, and Services browse tables (`#kcrm-front-invoices-table`, `#kcrm-front-invoice-groups-table`, `#kcrm-front-customers-table`, `#kcrm-front-services-table`) progressively hide their less-essential columns and stack `.kcrm-actions` one link per line as the viewport narrows -- Invoices (8 columns) starts dropping Issue Date at 1600px and Issue Date + Total at 1024px; Customers/Services drop their secondary columns at 1024px. |
+| `.kcrm-actions` | Wraps a row's action links (Edit/PDF/Record Payment, Edit/Invoices & Payments, etc.) in a list table's Actions column. Inline, divided by a thin left-border rule, above the relevant breakpoint above; stacks one link per line, full width, below it. |
 | `.kcrm-front-form` | Wraps a form for consistent label/input spacing. |
 | `.kcrm-pagination` / `.kcrm-pagination-status` | Prev/Next controls and the "Page X of Y" text. |
 | `.kcrm-date-range-filter` | The This Year/Last Year/All/Custom Range filter form (Invoices, Reports). |
 | `.kcrm-date-range-custom` | The From/To date inputs, shown only when "Custom Range" is selected. |
+| `.kcrm-job-row` | Indents/shades a Job's invoice row within a "Customers with Multiple Jobs" group on the Invoices list (see [User Guide](User-Guide#invoices-line-items--payments)). |
+| `.kcrm-invoice-group-header` | The customer/subtotal header row above each "Customers with Multiple Jobs" group. |
+| `.kcrm-invoice-group-toggle` | The collapse/expand link inside a `.kcrm-invoice-group-header` row. |
 
 ### Status badges
 
@@ -75,6 +85,13 @@ Plus five computed pairings (see `KCRM_Colors::inline_css()`) that keep text rea
 | `.kcrm-bar-chart-col` | One month's column (bar + label). |
 | `.kcrm-bar-chart-bar` | The bar itself, height set inline per month's value. |
 | `.kcrm-bar-chart-label` | The month label under a bar. |
+| `.kcrm-bar-chart-value` | The month's total (with currency symbol), under its label. |
+
+### Login form
+
+| Class | Purpose |
+|---|---|
+| `.kcrm-front-login` | Card wrapper around WordPress's own `wp_login_form()` output, shown to logged-out visitors on the CRM page. Styles the form's own markup (`#loginform`, `.login-username`/`-password`/`-remember`/`-submit`, `input.input`) rather than reusing `.kcrm-front-form`, since that markup isn't rendered by this plugin. |
 
 ### Modal
 
@@ -85,8 +102,11 @@ Plus five computed pairings (see `KCRM_Colors::inline_css()`) that keep text rea
 
 ## wp-admin (`assets/css/admin.css`)
 
-Scoped under `.kcrm-wrap` (the outer wrapper on every Karks CRM wp-admin screen). Reuses `.kcrm-dashboard-cards`/`.kcrm-card`/`.kcrm-card-number`/`.kcrm-card-label` and the `.kcrm-status*` badges from above (same names, plain colors — no CSS variables/Appearance theming in wp-admin). One admin-only class:
+Scoped under `.kcrm-wrap` (the outer wrapper on every Karks CRM wp-admin screen). Reuses `.kcrm-dashboard-cards`/`.kcrm-card`/`.kcrm-card-number`/`.kcrm-card-label` and the `.kcrm-status*` badges from above (same names, plain colors — no CSS variables/Appearance theming in wp-admin). Admin-only classes:
 
 | Class | Purpose |
 |---|---|
-| `.kcrm-job-row` | Indents and shades a Job's row under its parent customer in the Customers list table. |
+| `.kcrm-job-row` | Indents and shades a Job's row under its parent customer in the Customers list, and a Job's invoice row within a "Customers with Multiple Jobs" group on the Invoices list. |
+| `.kcrm-customer-filter` | Wraps the Customer filter dropdown on the Invoices list. |
+| `.kcrm-invoice-group-header` | The customer/subtotal header row above each "Customers with Multiple Jobs" group. |
+| `.kcrm-invoice-group-toggle` | The collapse/expand link inside a `.kcrm-invoice-group-header` row. |
